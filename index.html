@@ -1,0 +1,775 @@
+Cat > /home/claude/index.html << 'EOF'
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محمد — مطوّر واجهات أمامية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000000;
+    --bg-soft:#0A0A0A;
+    --card:#0D0D0D;
+    --line:#1C1C1E;
+    --ink:#F2F1EC;
+    --ink-dim:#9C9AA5;
+    --ink-faint:#5C5A64;
+    --accent:#2F6FED;
+    --accent-soft:rgba(47,111,237,.15);
+    --amber:#F5B301;
+    --teal:#38C79A;
+    --danger:#EF5B54;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Inter', sans-serif; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  svg{ flex-shrink:0; display:block; }
+  ::selection{ background:var(--accent); color:#fff; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  .display{ font-family:'Fraunces', serif; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 28px; }
+  section{ position:relative; padding:130px 0; }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent); display:flex; align-items:center; gap:10px; margin-bottom:20px;
+  }
+  .eyebrow::before{ content:''; width:18px; height:1px; background:var(--accent); }
+  .center{ text-align:center; }
+  .center .eyebrow{ justify-content:center; }
+
+  /* ---------- header ---------- */
+  header{ position:fixed; top:0; inset-inline:0; z-index:70; padding:22px 0; }
+  .headbar{ display:flex; align-items:center; justify-content:space-between; }
+  .logo{ display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-size:18px; font-weight:600; }
+  .logo .mark{ width:26px; height:26px; border-radius:8px; background:var(--accent); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; }
+  .navlinks{ display:flex; gap:32px; font-size:14px; color:var(--ink-dim); }
+  .navlinks a{ color:inherit; text-decoration:none; transition:color .2s; }
+  .navlinks a:hover{ color:var(--ink); }
+  .contact-btn{
+    font-family:'Inter'; font-size:14px; font-weight:600; background:var(--ink); color:#000;
+    border:none; padding:10px 20px; border-radius:100px; cursor:pointer; text-decoration:none;
+    transition:transform .15s, background .2s;
+  }
+  .contact-btn:hover{ transform:translateY(-1px); background:var(--accent); color:#fff; }
+
+  /* ---------- hero ---------- */
+  .hero{ padding-top:180px; padding-bottom:90px; text-align:center; }
+  .hero-glow{
+    position:absolute; top:-120px; left:50%; transform:translateX(-50%);
+    width:600px; height:400px; background:radial-gradient(ellipse, rgba(47,111,237,.20), transparent 70%);
+    filter:blur(30px); pointer-events:none;
+  }
+  .hero p.kicker{ color:var(--ink-dim); font-size:16px; margin-bottom:6px; }
+  .hero h1{
+    font-family:'Fraunces', serif; font-weight:500; font-size:clamp(42px, 7.5vw, 80px);
+    line-height:1.05; letter-spacing:-.02em; max-width:820px; margin:0 auto;
+  }
+  .hero h1 em{ font-style:italic; color:var(--accent); }
+  .hero p.sub{ max-width:540px; margin:24px auto 0; color:var(--ink-dim); font-size:16.5px; line-height:1.7; }
+  .signature{ width:220px; margin:34px auto 0; display:block; }
+  .signature path{
+    fill:none; stroke:var(--accent); stroke-width:3; stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray:700; stroke-dashoffset:700; animation:draw 1.8s cubic-bezier(.65,0,.35,1) .3s forwards;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .hero-ctas{ margin-top:40px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn-primary{
+    font-weight:600; font-size:15px; background:var(--accent); color:#fff; border:none;
+    padding:14px 26px; border-radius:100px; cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s; box-shadow:0 14px 34px -12px rgba(47,111,237,.55); text-decoration:none;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-primary svg{ width:16px; height:16px; }
+  .btn-ghost{
+    font-weight:600; font-size:15px; background:transparent; color:var(--ink); border:1px solid var(--line);
+    padding:14px 26px; border-radius:100px; cursor:pointer; transition:border-color .2s, background .2s; text-decoration:none;
+  }
+  .btn-ghost:hover{ border-color:var(--ink-faint); background:var(--bg-soft); }
+
+  /* ---------- stack / orbit ---------- */
+  .orbit-title{ font-family:'Fraunces',serif; font-size:clamp(28px,4vw,42px); font-weight:500; max-width:600px; margin:0 auto 12px; }
+  .orbit-sub{ color:var(--ink-dim); max-width:460px; margin:0 auto 60px; font-size:15.5px; line-height:1.7; }
+  .orbit-stage{ position:relative; width:420px; height:420px; margin:0 auto; }
+  .orbit-stage::before{
+    content:''; position:absolute; inset:-40px; border-radius:50%;
+    background:radial-gradient(circle, rgba(47,111,237,.18), transparent 65%); filter:blur(10px);
+  }
+  .ring{ position:absolute; border-radius:50%; top:50%; left:50%; }
+  .ring.r1{ width:420px; height:420px; margin:-210px 0 0 -210px; border:1px solid rgba(47,111,237,.38); animation:spin 50s linear infinite; box-shadow:0 0 60px -10px rgba(47,111,237,.28) inset; }
+  .ring.r2{ width:260px; height:260px; margin:-130px 0 0 -130px; border:1px dashed rgba(56,199,154,.4); animation:spin-rev 32s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  @keyframes spin-rev{ to{ transform:rotate(-360deg); } }
+  .orbit-center{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:92px; height:92px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #1b1b22, #050506); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; box-shadow:0 0 50px -8px rgba(47,111,237,.5) inset;
+  }
+  .orbit-center span{ font-family:'JetBrains Mono',monospace; font-size:17px; color:var(--accent); font-weight:500; }
+  .orbit-node{
+    position:absolute; width:50px; height:50px; border-radius:15px; background:var(--card); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px -14px rgba(0,0,0,.9);
+  }
+  .orbit-node svg{ width:20px; height:20px; }
+  .orbit-node b{ font-size:13px; }
+  .n-tw{ top:-25px; left:15%; color:var(--teal); animation:counter1 50s linear infinite; }
+  .n-react{ top:38%; right:-25px; color:#61DAFB; animation:counter1 50s linear infinite; }
+  .n-node{ bottom:-10px; left:8%; color:var(--teal); animation:counter1 50s linear infinite; }
+  .n-js{ top:-22px; left:50%; margin-left:-22px; width:44px; height:44px; color:#F5D90A; background:#1c1a05; animation:counter2 32s linear infinite; }
+  .n-html{ top:50%; right:-22px; margin-top:-22px; width:44px; height:44px; color:var(--amber); animation:counter2 32s linear infinite; }
+  .n-css{ bottom:6%; left:6%; width:44px; height:44px; color:#4A9EFF; animation:counter2 32s linear infinite; }
+  @keyframes counter1{ from{ transform:rotate(0deg); } to{ transform:rotate(-360deg); } }
+  @keyframes counter2{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
+  .stack-tags{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:56px; }
+  .stack-tags span{
+    font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--ink-dim);
+    border:1px solid var(--line); padding:7px 14px; border-radius:100px; background:var(--bg-soft);
+  }
+
+  /* ---------- work / components ---------- */
+  .work-grid{ display:grid; grid-template-columns:1.5fr 1fr; gap:22px; margin-top:56px; }
+  @media (max-width:760px){ .work-grid{ grid-template-columns:1fr; } }
+  .work-card{ background:var(--card); border:1px solid var(--line); border-radius:24px; padding:36px; }
+  .work-card h3{ font-family:'Fraunces',serif; font-size:24px; font-weight:500; margin-bottom:10px; }
+  .work-card p{ color:var(--ink-dim); font-size:14.5px; line-height:1.7; margin-bottom:26px; }
+  .mock{ background:var(--bg-soft); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:26px; }
+  .mock-row{ display:flex; gap:8px; margin-bottom:12px; }
+  .mock-dot{ width:30px; height:30px; border-radius:9px; background:var(--line); }
+  .mock-bar{ height:14px; border-radius:7px; background:var(--line); margin-bottom:10px; }
+  .mock-bar.w60{ width:60%; } .mock-bar.w100{ width:100%; height:34px; border-radius:100px; }
+  .work-card .btn-primary{ width:100%; justify-content:center; }
+  .like-card{ display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .like-card h3{ font-size:19px; }
+  .like-btn{
+    display:inline-flex; align-items:center; gap:10px; background:var(--bg-soft); border:1px solid var(--line); border-radius:100px;
+    padding:12px 22px; cursor:pointer; font-weight:600; font-size:15px; color:var(--ink);
+    transition:transform .15s, border-color .2s; margin-top:6px;
+  }
+  .like-btn:hover{ transform:translateY(-2px); border-color:var(--ink-faint); }
+  .like-btn svg{ width:19px; height:19px; transition:transform .3s cubic-bezier(.3,1.5,.5,1); color:var(--ink-dim); }
+  .like-btn.liked svg{ color:var(--danger); fill:var(--danger); transform:scale(1.15); }
+  .like-card .cap{ color:var(--ink-faint); font-size:12.5px; margin-top:14px; }
+
+  /* ---------- contact ---------- */
+  .contact-box{
+    background:var(--card); border:1px solid var(--line); border-radius:28px; padding:56px 40px; text-align:center;
+    margin-top:40px;
+  }
+  .contact-box h2{ font-family:'Fraunces',serif; font-size:clamp(28px,4vw,40px); font-weight:500; margin-bottom:14px; }
+  .contact-box > p{ color:var(--ink-dim); max-width:440px; margin:0 auto 34px; line-height:1.7; }
+  .contact-form{ max-width:440px; margin:0 auto; text-align:start; }
+  .form-row{ display:flex; gap:10px; margin-bottom:10px; }
+  .form-row input, .contact-form textarea{
+    width:100%; padding:12px 16px; border-radius:12px; border:1px solid var(--line); background:var(--bg-soft);
+    color:var(--ink); font-size:14px; outline:none; font-family:'Inter'; transition:border-color .2s;
+  }
+  .contact-form textarea{ border-radius:16px; resize:vertical; margin-bottom:14px; min-height:100px; }
+  .form-row input:focus, .contact-form textarea:focus{ border-color:var(--accent); }
+  .contact-form .btn-primary{ width:100%; justify-content:center; }
+  .social-row{ display:flex; gap:12px; justify-content:center; margin-top:32px; }
+  .social-row a, .social-row .social-item{
+    width:42px; height:42px; border-radius:13px; border:1px solid var(--line); background:var(--bg-soft);
+    display:flex; align-items:center; justify-content:center; color:var(--ink-dim); transition:all .2s; cursor:pointer;
+  }
+  .social-row a:hover, .social-row .social-item:hover{ color:var(--ink); border-color:var(--ink-faint); transform:translateY(-2px); }
+  .social-row svg{ width:18px; height:18px; }
+
+  footer{ padding:50px 0 160px; border-top:1px solid var(--line); }
+  .foot-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  footer .mono{ font-size:12.5px; color:var(--ink-faint); }
+
+  /* ---------- dock ---------- */
+  .dock-wrap{ position:fixed; bottom:22px; left:50%; transform:translateX(-50%); z-index:80; display:flex; justify-content:center; }
+  .dock{
+    display:flex; align-items:flex-end; gap:8px; background:rgba(13,13,13,.75); backdrop-filter:blur(18px) saturate(160%);
+    border:1px solid var(--line); border-radius:22px; padding:10px 12px; box-shadow:0 20px 50px -20px rgba(0,0,0,.9);
+  }
+  .dock-item{
+    width:42px; height:42px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    background:var(--bg-soft); color:var(--ink-dim); text-decoration:none; cursor:pointer;
+    transition:transform .18s cubic-bezier(.2,.9,.3,1.3), background .2s, color .2s; position:relative;
+  }
+  .dock-item svg{ width:18px; height:18px; }
+  .dock-item:hover{ background:var(--accent-soft); color:var(--accent); }
+  .dock-item .tip{
+    position:absolute; bottom:56px; left:50%; transform:translateX(-50%); font-size:11px; font-family:'JetBrains Mono',monospace;
+    white-space:nowrap; background:#000; color:var(--ink); padding:5px 9px; border-radius:7px; opacity:0; pointer-events:none;
+    transition:opacity .15s; border:1px solid var(--line);
+  }
+  .dock-item:hover .tip{ opacity:1; }
+  .dock-item.cta{ background:var(--accent); color:#fff; }
+
+  /* ---------- modal ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; z-index:200; display:none; align-items:center; justify-content:center; padding:20px;
+    background:rgba(0,0,0,.7); backdrop-filter:blur(6px);
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal-card{
+    width:100%; max-width:380px; background:var(--card); border:1px solid var(--line); border-radius:26px; padding:32px;
+    position:relative; animation:pop .28s cubic-bezier(.2,.9,.25,1.2); box-shadow:0 40px 100px -30px rgba(0,0,0,.9);
+    max-height:88vh; overflow-y:auto;
+  }
+  @keyframes pop{ from{ opacity:0; transform:scale(.94); } to{ opacity:1; transform:scale(1); } }
+  .modal-close{
+    position:absolute; top:16px; inset-inline-end:16px; width:32px; height:32px; border-radius:100px; background:transparent;
+    border:none; color:var(--ink-faint); cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:background .2s, color .2s; z-index:5;
+  }
+  .modal-close:hover{ background:var(--bg-soft); color:var(--ink); }
+  .modal-close svg{ width:16px; height:16px; }
+
+  .tabs{ display:flex; gap:6px; background:var(--bg-soft); border-radius:100px; padding:4px; margin-bottom:24px; }
+  .tabs button{
+    flex:1; border:none; background:transparent; color:var(--ink-faint); font-size:13.5px; font-weight:600;
+    padding:9px 0; border-radius:100px; cursor:pointer; transition:all .2s; font-family:'Inter';
+  }
+  .tabs button.active{ background:var(--ink); color:#000; }
+
+  .step{ display:none; }
+  .step.active{ display:block; animation:fadein .25s ease; }
+  @keyframes fadein{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:translateY(0); } }
+
+  .modal-card h2{ font-family:'Fraunces',serif; font-size:23px; font-weight:500; text-align:center; }
+  .modal-card p.desc{ text-align:center; color:var(--ink-dim); font-size:13.5px; margin-top:6px; margin-bottom:24px; }
+  .social-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:20px; }
+  .social-grid button{
+    aspect-ratio:1; border-radius:14px; border:1px solid var(--line); background:var(--bg-soft);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--ink);
+    transition:transform .15s, background .2s; position:relative;
+  }
+  .social-grid button:hover{ transform:scale(1.06); background:var(--accent-soft); }
+  .social-grid svg{ width:18px; height:18px; }
+  .social-grid button.loading svg{ opacity:0; }
+  .spin{
+    display:none; position:absolute; width:16px; height:16px; border:2px solid var(--line); border-top-color:var(--accent);
+    border-radius:50%; animation:spin .6s linear infinite;
+  }
+  .social-grid button.loading .spin{ display:block; }
+
+  .divider{ display:flex; align-items:center; gap:12px; color:var(--ink-faint); font-size:11px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:20px; }
+  .divider::before, .divider::after{ content:''; flex:1; height:1px; background:var(--line); }
+
+  .email-row{ position:relative; margin-bottom:14px; }
+  .email-row input{
+    width:100%; padding:13px 46px; border-radius:100px; border:1px solid var(--line); background:var(--bg-soft);
+    color:var(--ink); font-size:14px; outline:none; font-family:'Inter'; transition:border-color .2s;
+  }
+  .email-row input:focus{ border-color:var(--accent); }
+  .email-row .mail-icon{ position:absolute; inset-inline-start:15px; top:50%; transform:translateY(-50%); color:var(--ink-faint); display:flex; }
+
+  .pw-field{ position:relative; margin-bottom:14px; }
+  .pw-field input{
+    width:100%; padding:13px 16px; border-radius:12px; border:1px solid var(--line); background:var(--bg-soft);
+    color:var(--ink); font-size:14px; outline:none; font-family:'Inter'; transition:border-color .2s;
+  }
+  .pw-field input:focus{ border-color:var(--accent); }
+  .strength-bars{ display:flex; gap:5px; margin:-6px 0 6px; }
+  .strength-bars i{ flex:1; height:4px; border-radius:3px; background:var(--line); transition:background .3s; }
+  .strength-label{ font-size:11.5px; color:var(--ink-faint); font-family:'JetBrains Mono',monospace; display:block; margin-bottom:14px; }
+  .checklist{ display:flex; flex-direction:column; gap:9px; margin-bottom:18px; }
+  .check-row{ display:flex; align-items:center; gap:10px; font-size:13px; color:var(--ink-dim); transition:color .25s; }
+  .check-row .box{
+    width:16px; height:16px; border-radius:5px; border:1.5px solid var(--line); display:flex; align-items:center;
+    justify-content:center; flex-shrink:0; transition:all .2s;
+  }
+  .check-row .box svg{ width:10px; height:10px; opacity:0; transform:scale(.5); transition:all .2s; color:#fff; }
+  .check-row.done{ color:var(--ink); }
+  .check-row.done .box{ background:var(--teal); border-color:var(--teal); }
+  .check-row.done .box svg{ opacity:1; transform:scale(1); }
+
+  .form-error{ color:var(--danger); font-size:12.5px; text-align:center; margin:-6px 0 16px; display:none; }
+  .form-error.show{ display:block; }
+
+  .go-btn{
+    width:100%; padding:13px; border-radius:100px; background:var(--accent); color:#fff; border:none;
+    font-weight:600; font-size:14.5px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;
+    transition:transform .15s;
+  }
+  .go-btn:hover{ transform:translateY(-1px); }
+  .go-btn svg{ width:16px; height:16px; }
+  .shake{ animation:shake .3s; }
+  @keyframes shake{ 25%{ transform:translateX(-6px); } 75%{ transform:translateX(6px); } }
+
+  .modal-terms{ text-align:center; font-size:11px; color:var(--ink-faint); margin-top:18px; line-height:1.6; }
+  .modal-terms a{ color:var(--ink-dim); }
+
+  .pin-boxes{ display:flex; gap:9px; justify-content:center; margin:20px 0 12px; direction:ltr; }
+  .pin-boxes input{
+    width:46px; height:54px; text-align:center; font-size:20px; font-family:'JetBrains Mono',monospace;
+    background:var(--bg-soft); border:1px solid var(--line); border-radius:12px; color:var(--ink); outline:none;
+    transition:border-color .2s, transform .15s;
+  }
+  .pin-boxes input:focus{ border-color:var(--accent); transform:translateY(-2px); }
+  .pin-hint{ display:block; text-align:center; font-size:12.5px; color:var(--ink-faint); margin-bottom:22px; }
+
+  .success-step{ text-align:center; padding:14px 0 4px; }
+  .success-circle{
+    width:64px; height:64px; border-radius:50%; background:var(--teal); margin:0 auto 20px;
+    display:flex; align-items:center; justify-content:center; animation:pop .35s cubic-bezier(.2,.9,.25,1.3);
+  }
+  .success-circle svg{ width:28px; height:28px; }
+  .success-circle path{ stroke-dasharray:40; stroke-dashoffset:40; animation:draw .4s ease .15s forwards; }
+  .success-step h2{ margin-bottom:8px; }
+  .success-step p{ color:var(--ink-dim); font-size:14px; margin-bottom:26px; }
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed; top:24px; left:50%; transform:translateX(-50%) translateY(-140%); z-index:300;
+    background:var(--card); border:1px solid var(--line); color:var(--ink); padding:13px 22px; border-radius:100px;
+    font-size:14px; font-weight:500; display:flex; align-items:center; gap:10px; transition:transform .35s cubic-bezier(.2,.9,.25,1.2);
+    box-shadow:0 20px 50px -20px rgba(0,0,0,.9); max-width:90vw;
+  }
+  .toast.show{ transform:translateX(-50%) translateY(0); }
+  .toast svg{ width:17px; height:17px; color:var(--teal); }
+
+  @media (max-width:720px){
+    .navlinks{ display:none; }
+    .orbit-stage{ transform:scale(.82); }
+    section{ padding:86px 0; }
+    .form-row{ flex-direction:column; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap headbar">
+    <div class="logo"><span class="mark">م</span>محمد</div>
+    <nav class="navlinks">
+      <a href="#stack">المهارات</a>
+      <a href="#work">مكوّناتي</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <a class="contact-btn" href="#contact">تواصل معي</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="wrap">
+    <p class="kicker">مطوّر واجهات أمامية</p>
+    <h1>مرحبًا، أنا <em>محمد</em>.</h1>
+    <p class="sub">أصمّم وأبني واجهات ويب سريعة وتفاعلية — وهذي الصفحة نفسها مبنية بالمكوّنات اللي صممتها، جرّبها بنفسك تحت.</p>
+
+    <svg class="signature" viewBox="0 0 220 60">
+      <path d="M6 34 C 30 8, 55 52, 78 26 S 120 6, 140 30 C 155 46, 170 20, 214 22" />
+    </svg>
+
+    <div class="hero-ctas">
+      <a href="#work"><button class="btn-primary">شاهد المكوّنات
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="16" height="16"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>
+      </button></a>
+      <a href="#contact"><button class="btn-ghost">تواصل معي</button></a>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack" class="center">
+  <div class="wrap">
+    <div class="eyebrow">الأدوات</div>
+    <h2 class="orbit-title">الأدوات اللي أشتغل فيها يوميًا</h2>
+    <p class="orbit-sub">من الفكرة على الورقة، إلى واجهة تتفاعل بسلاسة على أي شاشة.</p>
+
+    <div class="orbit-stage">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="orbit-center"><span>&lt;/&gt;</span></div>
+
+      <div class="orbit-node n-tw" title="Tailwind CSS"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.36.98 1 2.12 2.14 4.59 2.14 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.36C15.61 7.14 14.47 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.91 1.36.98 1 2.12 2.14 4.59 2.14 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.36-.98-1-2.12-2.14-4.59-2.14z"/></svg></div>
+      <div class="orbit-node n-react" title="React"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg></div>
+      <div class="orbit-node n-node" title="Node.js"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.3 6.8 3.8v7.8L12 19.7l-6.8-3.8V8.1L12 4.3z"/></svg></div>
+
+      <div class="orbit-node n-js" title="JavaScript"><b class="mono" style="font-weight:700;">JS</b></div>
+      <div class="orbit-node n-html" title="HTML5"><b class="mono" style="font-weight:700;">5</b></div>
+      <div class="orbit-node n-css" title="CSS3"><b class="mono" style="font-weight:700;">3</b></div>
+    </div>
+
+    <div class="stack-tags">
+      <span>React</span><span>Tailwind CSS</span><span>JavaScript</span><span>TypeScript</span><span>Node.js</span><span>HTML / CSS</span>
+    </div>
+  </div>
+</section>
+
+<!-- WORK / COMPONENTS -->
+<section id="work">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">مكوّنات صممتها</div>
+      <h2 class="orbit-title">جرّب شغلي بنفسك</h2>
+      <p class="orbit-sub">مو بس صور ثابتة — كل مكوّن تحته شغّال فعليًا.</p>
+    </div>
+
+    <div class="work-grid">
+      <div class="work-card">
+        <h3>نظام تسجيل دخول كامل</h3>
+        <p>دخول عبر Google وApple وMicrosoft وGitHub، أو بالبريد مع كلمة مرور ورمز تحقق — جرّبه وشوف كيف يشتغل من البداية للنهاية.</p>
+        <div class="mock">
+          <div class="mock-row">
+            <div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div>
+          </div>
+          <div class="mock-bar w60"></div>
+          <div class="mock-bar w100" style="margin-bottom:0;"></div>
+        </div>
+        <button class="btn-primary" onclick="openModal()">فتح نظام الدخول
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="16" height="16"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="work-card like-card">
+        <h3>زر إعجاب تفاعلي</h3>
+        <p>أنيميشن بسيط لكن محسوب بدقة.</p>
+        <button class="like-btn" id="likeBtn" onclick="toggleLike()">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span id="likeText">إعجاب</span> <span class="mono" id="likeCount">0</span>
+        </button>
+        <span class="cap">جرّب تضغط عليه</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="center">
+  <div class="wrap">
+    <div class="contact-box">
+      <div class="eyebrow">تواصل</div>
+      <h2>خلّينا نشتغل مع بعض</h2>
+      <p>متاح حاليًا لمشاريع فريلانس وفرص دوام. اكتب رسالتك وبترسل مباشرة لبريدي.</p>
+
+      <div class="contact-form">
+        <div class="form-row">
+          <input type="text" id="cfName" placeholder="اسمك">
+          <input type="email" id="cfEmail" placeholder="بريدك (اختياري)">
+        </div>
+        <textarea id="cfMsg" placeholder="اكتب رسالتك هنا..." rows="4"></textarea>
+        <button class="btn-primary" onclick="sendMessage()">إرسال الرسالة
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="16" height="16"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="social-row">
+        <a href="https://instagram.com/mohamed_mca.90" target="_blank" title="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@mohamed.mca307" target="_blank" title="TikTok">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 3c.3 2 1.8 3.6 3.8 4v3c-1.4 0-2.7-.4-3.8-1.2v6.1A5.1 5.1 0 1 1 9 9.9v3.2a2 2 0 1 0 2 2V3h3z"/></svg>
+        </a>
+        <span class="social-item" title="Discord: ozokzzzzpl" tabindex="0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.5A18 18 0 0 0 15.9 3l-.3.6a13.6 13.6 0 0 1 4 1.6 16 16 0 0 0-14.9 0 13 13 0 0 1 4-1.6L8.4 3a18 18 0 0 0-4.4 1.5C1.7 8.6 1 12.6 1.3 16.5A18 18 0 0 0 6.8 19l1-1.5a11 11 0 0 1-1.8-.8l.5-.3a13 13 0 0 0 11 0l.4.3a11 11 0 0 1-1.7.8l1 1.5a18 18 0 0 0 5.5-2.5c.4-4.5-.7-8.4-2.7-12zM8.5 14.3c-.9 0-1.6-.9-1.6-1.9s.7-1.9 1.6-1.9 1.6.9 1.6 1.9-.7 1.9-1.6 1.9zm7 0c-.9 0-1.6-.9-1.6-1.9s.7-1.9 1.6-1.9 1.6.9 1.6 1.9-.7 1.9-1.6 1.9z"/></svg>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="logo" style="font-size:15px;"><span class="mark" style="width:20px;height:20px;font-size:10px;">م</span>محمد</div>
+    <span class="mono">© 2026 — صُمم وبُني يدويًا، بدون قوالب جاهزة</span>
+  </div>
+</footer>
+
+<!-- DOCK -->
+<div class="dock-wrap">
+  <div class="dock" id="dock">
+    <a class="dock-item" href="#"><span class="tip">الرئيسية</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></a>
+    <a class="dock-item" href="#stack"><span class="tip">المهارات</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></a>
+    <a class="dock-item" href="#work"><span class="tip">مكوّناتي</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></a>
+    <a class="dock-item" href="#contact"><span class="tip">تواصل</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a>
+    <a class="dock-item cta" href="#" onclick="openModal();return false;"><span class="tip">جرّب تسجيل الدخول</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></a>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>
+  <span id="toastText">تم تسجيل الدخول بنجاح</span>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <!-- STEP 1: form -->
+    <div class="step active" id="step-form">
+      <div class="tabs">
+        <button class="active" id="tab-signin" onclick="setTab('signin')">تسجيل الدخول</button>
+        <button id="tab-signup" onclick="setTab('signup')">إنشاء حساب</button>
+      </div>
+      <p class="desc" id="formDesc">سجّل الدخول لحسابك للمتابعة</p>
+
+      <div class="social-grid">
+        <button title="Google" onclick="socialLogin('Google', this)">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          <span class="spin"></span>
+        </button>
+        <button title="Apple" onclick="socialLogin('Apple', this)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+          <span class="spin"></span>
+        </button>
+        <button title="Microsoft" onclick="socialLogin('Microsoft', this)">
+          <svg width="18" height="18" viewBox="0 0 88 88"><path fill="#f35325" d="M0 0h42v42H0z"/><path fill="#81bc06" d="M46 0h42v42H46z"/><path fill="#05a6f0" d="M0 46h42v42H0z"/><path fill="#ffba08" d="M46 46h42v42H46z"/></svg>
+          <span class="spin"></span>
+        </button>
+        <button title="GitHub" onclick="socialLogin('GitHub', this)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          <span class="spin"></span>
+        </button>
+      </div>
+
+      <div class="divider">أو عبر البريد</div>
+
+      <div class="email-row">
+        <span class="mail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
+        <input type="email" id="emailInput" placeholder="name@example.com">
+      </div>
+
+      <div id="signinPwWrap">
+        <div class="pw-field">
+          <input type="password" id="signinPwInput" placeholder="كلمة المرور">
+        </div>
+      </div>
+
+      <div id="signupExtra" style="display:none;">
+        <div class="pw-field">
+          <input type="password" id="pwInput" placeholder="اكتب كلمة مرور" oninput="checkPw()">
+        </div>
+        <div class="strength-bars"><i id="b1"></i><i id="b2"></i><i id="b3"></i><i id="b4"></i></div>
+        <span class="strength-label" id="pwlabel">فارغة</span>
+        <div class="checklist">
+          <div class="check-row" id="r1"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="10" height="10"><path d="M4 12l5 5L20 6"/></svg></span>12 حرفًا أو أكثر</div>
+          <div class="check-row" id="r2"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="10" height="10"><path d="M4 12l5 5L20 6"/></svg></span>حروف كبيرة وصغيرة</div>
+          <div class="check-row" id="r3"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="10" height="10"><path d="M4 12l5 5L20 6"/></svg></span>رقم واحد على الأقل</div>
+          <div class="check-row" id="r4"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="10" height="10"><path d="M4 12l5 5L20 6"/></svg></span>رمز خاص</div>
+        </div>
+      </div>
+
+      <p class="form-error" id="formError"></p>
+
+      <button class="go-btn" id="submitBtn" onclick="submitForm()">متابعة
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="16" height="16"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>
+      </button>
+
+      <p class="modal-terms">بالمتابعة، أنت توافق على <a href="#">الشروط</a> و<a href="#">سياسة الخصوصية</a></p>
+    </div>
+
+    <!-- STEP 2: OTP -->
+    <div class="step" id="step-otp">
+      <h2>تحقق من بريدك</h2>
+      <p class="desc">أرسلنا رمز من 6 أرقام لبريدك الإلكتروني</p>
+      <div class="pin-boxes" id="pinboxes">
+        <input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+        <input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+      </div>
+      <span class="pin-hint mono">جرّب 204815، أو أي رقم آخر.</span>
+      <button class="go-btn" onclick="verifyOtp()">تحقق
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="16" height="16"><path d="M4 12l5 5L20 6"/></svg>
+      </button>
+    </div>
+
+    <!-- STEP 3: success -->
+    <div class="step" id="step-success">
+      <div class="success-step">
+        <div class="success-circle">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>
+        </div>
+        <h2 class="display" id="successTitle">تم تسجيل الدخول</h2>
+        <p id="successDesc">مرحبًا بك من جديد 👋</p>
+        <button class="go-btn" onclick="closeModal()">متابعة</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  let currentTab = 'signin';
+  const OWNER_EMAIL = 'keleldllk@gmail.com';
+  const OWNER_PASS  = 'Mohamed.mca';
+
+  function shake(el){
+    if(!el) return;
+    el.classList.add('shake');
+    setTimeout(() => el.classList.remove('shake'), 300);
+  }
+  function showFormError(msg){
+    const e = document.getElementById('formError');
+    e.textContent = msg;
+    e.classList.add('show');
+  }
+  function hideFormError(){
+    document.getElementById('formError').classList.remove('show');
+  }
+
+  function setTab(tab){
+    currentTab = tab;
+    document.getElementById('tab-signin').classList.toggle('active', tab === 'signin');
+    document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+    document.getElementById('signinPwWrap').style.display = tab === 'signin' ? 'block' : 'none';
+    document.getElementById('signupExtra').style.display = tab === 'signup' ? 'block' : 'none';
+    document.getElementById('formDesc').textContent = tab === 'signup' ? 'أنشئ حسابك في أقل من دقيقة' : 'سجّل الدخول لحسابك للمتابعة';
+    hideFormError();
+  }
+
+  function showStep(id){
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function openModal(){
+    document.getElementById('modalOverlay').classList.add('open');
+    document.getElementById('emailInput').value = '';
+    document.getElementById('signinPwInput').value = '';
+    document.getElementById('pwInput').value = '';
+    checkPw();
+    hideFormError();
+    showStep('step-form');
+    setTab('signin');
+  }
+  function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); }
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+  function socialLogin(provider, btn){
+    btn.classList.add('loading');
+    setTimeout(() => {
+      btn.classList.remove('loading');
+      document.getElementById('successTitle').textContent = 'تم تسجيل الدخول';
+      document.getElementById('successDesc').textContent = 'دخلت بنجاح عبر ' + provider + ' ✓';
+      showStep('step-success');
+    }, 900);
+  }
+
+  function submitForm(){
+    const email = document.getElementById('emailInput');
+    if(!email.value.trim() || !email.value.includes('@')){
+      shake(email.parentElement); email.focus(); return;
+    }
+    if(currentTab === 'signin'){
+      const pw = document.getElementById('signinPwInput');
+      if(!pw.value){ shake(pw.parentElement); pw.focus(); return; }
+      if(email.value.trim().toLowerCase() !== OWNER_EMAIL || pw.value !== OWNER_PASS){
+        showFormError('البريد أو كلمة المرور غير صحيحة');
+        shake(pw.parentElement);
+        return;
+      }
+    } else {
+      const pw = document.getElementById('pwInput');
+      if(!pw.value){ shake(pw.parentElement); pw.focus(); return; }
+    }
+    hideFormError();
+    showStep('step-otp');
+    document.querySelectorAll('#pinboxes input').forEach(i => i.value = '');
+    document.querySelector('#pinboxes input').focus();
+  }
+
+  const pinInputs = document.querySelectorAll('#pinboxes input');
+  pinInputs.forEach((input, idx) => {
+    input.addEventListener('input', () => {
+      input.value = input.value.replace(/[^0-9]/g,'');
+      if(input.value && idx < pinInputs.length - 1) pinInputs[idx+1].focus();
+    });
+    input.addEventListener('keydown', e => {
+      if(e.key === 'Backspace' && !input.value && idx > 0) pinInputs[idx-1].focus();
+    });
+  });
+
+  function verifyOtp(){
+    const filled = Array.from(pinInputs).every(i => i.value.length === 1);
+    if(!filled){ shake(document.getElementById('pinboxes')); return; }
+    if(currentTab === 'signin'){
+      document.getElementById('successTitle').textContent = 'أهلاً بعودتك';
+      document.getElementById('successDesc').textContent = 'دخلت لحسابك بنجاح يا محمد 👋';
+    } else {
+      document.getElementById('successTitle').textContent = 'تم إنشاء الحساب';
+      document.getElementById('successDesc').textContent = 'حسابك جاهز الآن ✓';
+    }
+    showStep('step-success');
+  }
+
+  // ---- dock magnify ----
+  const dock = document.getElementById('dock');
+  dock.addEventListener('mousemove', e => {
+    dock.querySelectorAll('.dock-item').forEach(item => {
+      const rect = item.getBoundingClientRect();
+      const dist = Math.abs(e.clientX - (rect.left + rect.width/2));
+      const scale = Math.max(1, 1.35 - dist/220);
+      item.style.transform = 'translateY(' + (-(scale-1)*30) + 'px) scale(' + scale + ')';
+    });
+  });
+  dock.addEventListener('mouseleave', () => {
+    dock.querySelectorAll('.dock-item').forEach(i => i.style.transform = '');
+  });
+
+  // ---- password strength ----
+  function checkPw(){
+    const val = document.getElementById('pwInput').value;
+    const rules = [
+      val.length >= 12,
+      /[a-z]/.test(val) && /[A-Z]/.test(val),
+      /[0-9]/.test(val),
+      /[^A-Za-z0-9]/.test(val)
+    ];
+    rules.forEach((ok,i) => document.getElementById('r'+(i+1)).classList.toggle('done', ok));
+    const score = rules.filter(Boolean).length;
+    const bars = ['b1','b2','b3','b4'].map(id => document.getElementById(id));
+    const colors = ['#EF5B54','#F5B301','#38C79A','#2F6FED'];
+    bars.forEach((b,i) => b.style.background = i < score ? colors[score-1] : '#1C1C1E');
+    const labels = ['فارغة','ضعيفة','متوسطة','قوية','ممتازة'];
+    document.getElementById('pwlabel').textContent = val.length ? labels[score] : 'فارغة';
+  }
+
+  // ---- like button ----
+  function toggleLike(){
+    const btn = document.getElementById('likeBtn');
+    const liked = btn.classList.toggle('liked');
+    document.getElementById('likeText').textContent = liked ? 'أعجبني!' : 'إعجاب';
+    document.getElementById('likeCount').textContent = liked ? '1' : '0';
+  }
+
+  // ---- contact form (mailto) ----
+  function sendMessage(){
+    const name = document.getElementById('cfName').value.trim();
+    const email = document.getElementById('cfEmail').value.trim();
+    const msgEl = document.getElementById('cfMsg');
+    const msg = msgEl.value.trim();
+    if(!msg){ shake(msgEl); msgEl.focus(); return; }
+    const subject = encodeURIComponent('رسالة جديدة من ' + (name || 'زائر الموقع'));
+    const body = encodeURIComponent(msg + '\n\n— ' + (name || 'زائر') + (email ? ' (' + email + ')' : ''));
+    window.location.href = 'mailto:keleldllk@gmail.com?subject=' + subject + '&body=' + body;
+  }
+
+  // toast on success
+  const successObserver = new MutationObserver(muts => {
+    muts.forEach(m => {
+      if(m.target.id === 'step-success' && m.target.classList.contains('active')){
+        setTimeout(() => {
+          document.getElementById('toastText').textContent = document.getElementById('successDesc').textContent;
+          const toast = document.getElementById('toast');
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 3200);
+        }, 1300);
+      }
+    });
+  });
+  successObserver.observe(document.getElementById('step-success'), { attributes:true, attributeFilter:['class'] });
+</script>
+</body>
+</html>
+EOF
+cp /home/claude/index.html /mnt/user-data/outputs/index.html
+echo "done"
+خليل هدا موقع سأشتغل عندا كل ناس
